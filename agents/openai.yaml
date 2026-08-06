@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品说明书 SOP"
+  short_description: "从真实产品证据生成新手说明书，并完成截图、发布与回读验收"
+  default_prompt: "使用 $write-product-manual 基于当前真实版本编写并交付一份新手可执行的产品说明书。"

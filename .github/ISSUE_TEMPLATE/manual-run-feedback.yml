@@ -1,0 +1,46 @@
+name: Manual run feedback
+description: Turn a reusable manual-writing failure into a skill improvement
+title: "[run] "
+labels:
+  - improvement
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product and version
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: Observed behavior
+      description: Describe the failure and the evidence path or redacted trace.
+    validations:
+      required: true
+  - type: textarea
+    id: gap
+    attributes:
+      label: SOP gap
+      description: Explain why the current skill, template, or validator did not prevent it.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change and acceptance test
+    validations:
+      required: true
+  - type: textarea
+    id: regression
+    attributes:
+      label: Regression prompt or redacted fixture
+      description: Provide the smallest public-safe reproduction without private URLs, tokens, manifests, screenshots, or delivery traces.
+    validations:
+      required: true
+  - type: checkboxes
+    id: redaction
+    attributes:
+      label: Public-safety confirmation
+      options:
+        - label: I removed private URLs, tokens, personal data, raw manifests, screenshots, and delivery traces.
+          required: true

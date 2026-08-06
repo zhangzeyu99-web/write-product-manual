@@ -1,0 +1,33 @@
+product:
+  name: ""
+  version: ""
+  platform: ""
+  audience: ""
+  primary_outcome: ""
+
+source_truth:
+  packaged_build: ""
+  repository: ""
+  commit_or_tag: ""
+  previous_manual: ""
+  release_evidence: []
+
+delivery:
+  local_source: ""
+  format: "markdown"
+  remote_target: ""
+  send_message: false
+
+acceptance:
+  required_keywords: []
+  expected_images: 0
+  target_tasks: []
+  local_gate: "pending"
+  runtime_ui_readback: "pending"
+  screenshot_gate: "pending"
+  remote_structure_readback: "pending"
+  remote_visual_review: "pending"
+  message_readback: "not-required"
+
+screenshots: []
+unresolved: []
