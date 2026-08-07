@@ -24,6 +24,24 @@ def main() -> int:
     if len(frontmatter["description"].strip()) < 40:
         raise SystemExit("description is too short to trigger reliably")
 
+    required_files = (
+        "scripts/manual_quality_gate.py",
+        "scripts/manifest_quality_gate.py",
+        "assets/manual-template.md",
+        "assets/run-manifest.yaml",
+    )
+    missing_files = [relative for relative in required_files if not (root / relative).is_file()]
+    if missing_files:
+        raise SystemExit(f"required skill files are missing: {', '.join(missing_files)}")
+
+    manifest = yaml.safe_load((root / "assets" / "run-manifest.yaml").read_text(encoding="utf-8"))
+    if not isinstance(manifest.get("product", {}).get("visual"), bool):
+        raise SystemExit("run manifest must classify product.visual")
+    if manifest.get("delivery", {}).get("status") != "draft":
+        raise SystemExit("run manifest must default delivery.status to draft")
+    if "screenshot_exemption" not in manifest.get("acceptance", {}):
+        raise SystemExit("run manifest must include acceptance.screenshot_exemption")
+
     agent = yaml.safe_load((root / "agents" / "openai.yaml").read_text(encoding="utf-8"))
     interface = agent.get("interface", {})
     prompt = interface.get("default_prompt", "")

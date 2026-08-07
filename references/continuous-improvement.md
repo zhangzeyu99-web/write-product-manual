@@ -13,6 +13,8 @@ Record:
 - delivery/readback result;
 - elapsed time by evidence, capture, drafting, publishing, and repair.
 
+Run `scripts/manifest_quality_gate.py <run-manifest.yaml> --require-complete` before closing. A valid draft with `completion_ready: false` is evidence of an unfinished run, not a delivery success.
+
 ## Promote a finding only when reusable
 
 Change the skill, template, or validator when one of these is true:

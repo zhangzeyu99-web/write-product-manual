@@ -4,6 +4,7 @@ product:
   platform: ""
   audience: ""
   primary_outcome: ""
+  visual: true
 
 source_truth:
   packaged_build: ""
@@ -13,6 +14,7 @@ source_truth:
   release_evidence: []
 
 delivery:
+  status: "draft"
   local_source: ""
   format: "markdown"
   remote_target: ""
@@ -21,6 +23,7 @@ delivery:
 acceptance:
   required_keywords: []
   expected_images: 0
+  screenshot_exemption: ""
   target_tasks: []
   local_gate: "pending"
   runtime_ui_readback: "pending"

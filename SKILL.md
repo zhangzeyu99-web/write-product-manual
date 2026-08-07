@@ -41,6 +41,8 @@ Discover missing facts from the workspace before asking the user. Record:
 
 Copy [run-manifest.yaml](assets/run-manifest.yaml) into a temporary run directory and fill it with evidence paths and acceptance criteria. Stop only when the version, product, or external target remains materially ambiguous after inspection.
 
+Set `product.visual` explicitly. For a non-visual product, set it to `false`, keep `expected_images: 0`, set the runtime and screenshot gates to `not-required`, and record the verified evidence substitute in `screenshot_exemption`. Keep `delivery.status: draft` until every applicable local, remote, and message gate passes.
+
 If no release/tag version exists, use a reproducible snapshot identifier such as `git describe --always --dirty` plus the full commit and dirty-file boundary. Label it as a snapshot, never as a released version.
 
 ### 2. Inspect the product as a user
@@ -109,6 +111,14 @@ py -3 -X utf8 (Join-Path $manualSkillDir "scripts\manual_quality_gate.py") <manu
 
 Add `--required-keyword` once per critical term. Omit `--require-cjk` for a non-Chinese manual. Use `--min-images 0` for a non-visual product and explain the evidence substitute in the manifest. If working under `D:\codex`, also run the workspace CJK gate required by `AGENTS.md` when the output is Chinese. Re-read generated YAML/XML/Markdown with strict UTF-8 decoding. Fix every hard failure before any external write.
 
+Validate the run manifest during drafting:
+
+```powershell
+py -3 -X utf8 (Join-Path $manualSkillDir "scripts\manifest_quality_gate.py") <run-manifest.yaml>
+```
+
+The result may be structurally valid while `completion_ready` remains `false`. Before claiming final delivery, set `delivery.status: complete` and run the same command with `--require-complete`; fix every reported gate instead of editing the result manually.
+
 ### 7. Publish and read back
 
 For Feishu/Lark, follow [feishu-delivery.md](references/feishu-delivery.md) and the installed `lark-doc`, `lark-drive`, and `lark-im` skills. Prefer stable paragraphs, headings, lists, tables, callouts, and images. If a rich component disappears silently, replace it with a stable component and re-fetch.
@@ -122,6 +132,8 @@ Verify independently:
 - Chinese text and links;
 - visual layout in the rendered page;
 - delivered message text and document link.
+
+After readback, update the manifest gate fields, set `delivery.status: complete`, and run `manifest_quality_gate.py --require-complete`. Treat a nonzero exit code or `completion_ready: false` as an unfinished delivery.
 
 Do not report completion until all required acceptance points pass or a blocker is stated precisely.
 

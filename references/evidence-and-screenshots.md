@@ -29,6 +29,15 @@ For each task, record:
 
 Name images in task order: `01-quick-start.png`, `02-core-task.png`, and so on. Record target version, capture source, window size, state setup, and ready signal.
 
+For every accepted image, add a manifest entry with at least:
+
+```yaml
+- path: "screenshots/01-quick-start.png"
+  target_version: "v1.2.3"
+  source_build: "release tag, package SHA, or full commit"
+  status: "accepted"
+```
+
 Use a readiness condition instead of a fixed short delay. Examples:
 
 - all images report complete and non-zero natural size;
