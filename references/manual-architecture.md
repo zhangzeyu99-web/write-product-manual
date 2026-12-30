@@ -16,15 +16,18 @@ Do not force every audience into one file:
 
 When the user asks for a “说明书” without another qualifier, default to the end-user manual and add or update README links only when that is in scope.
 
-## Default chapter pattern
+## Pick the reader's first question
 
-Use this five-part pattern for a core task:
+| Reader asks | Open with | Follow with |
+| --- | --- | --- |
+| How do I use this app? | One real task, the entry point and the exact control | What appears, how to save or undo and what happens if they leave |
+| What do I say to this assistant? | One copyable request with the actual input and a stopping point | A worked example of the reply and one follow-up that changes only part of it |
+| Which conversation do I open? | Choose by the result the reader wants | One ambiguous case, the correct destination and where the result returns |
+| Can you simplify this manual? | Get the first useful action on screen before background detail | Keep working examples and visuals. Collapse duplicate explanations and remove internal process narration |
 
-1. State the outcome.
-2. Give numbered actions with exact UI labels.
-3. Show one real screenshot near the relevant action.
-4. State the visible success signal.
-5. Add the most likely mistake and recovery.
+For Chinese guides use ordinary questions as headings. “发到哪里？” and “选错了怎么改？” help a reader find a task. For example, replace “完成配置持久化并验证回显” with “点‘保存’，关掉再打开。刚改的名字还在，就存好了。” Only name controls and outcomes that have been verified.
+
+Keep one case from start to finish. If two actions sound similar but have different effects, show both outcomes in that case. Put the picture beside the decision it clarifies. Let the caption point out what to compare, without repeating the whole step.
 
 ## Information order
 
@@ -41,7 +44,7 @@ Exclude P3 unless the user must understand it to operate or verify the product.
 
 ## Writing rules
 
-- Use verbs and exact labels: “点‘同步到 OBS’”, not “进行同步操作”.
+- Use direct verbs and exact labels, for example “点‘同步到 OBS’”.
 - Keep one action per numbered step.
 - Put prerequisites before the step, not inside a late warning.
 - Use tables for mappings and repeated settings; use prose for decisions and caveats.
@@ -62,4 +65,6 @@ When updating a manual, compare:
 - public image/download links, badges, checksums, and external asset lifecycle;
 - privacy boundaries between public guidance and internal handoff/delivery evidence.
 
-Replace screenshots when the documented area changed, even if the written step did not.
+Check the guide as a first-time reader. Hide the headings and ask whether the first example still tells you where to begin, what to try and how to tell it worked. Cut any paragraph that only restates the previous step. Keep important limits, irreversible consequences and recovery steps.
+
+Refresh screenshots when the documented area changes. If a user asks to keep an original, retain it as a clearly labelled comparison and show the current state separately.

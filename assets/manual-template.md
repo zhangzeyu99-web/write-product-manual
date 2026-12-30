@@ -1,64 +1,24 @@
-# {{product_name}} {{version}} 使用说明
+# {{产品或流程}}使用手册
 
-> 给 {{audience}}：完成“{{primary_outcome}}”的最短路径。适用版本：{{version}}。
+{{从哪里开始，一句话说明能做成什么。}}
 
-## 一分钟上手
+## 第一次怎么用？
 
-| 步骤 | 怎么做 | 成功标志 |
-|-|-|-|
-| 1 | {{exact_action}} | {{visible_success}} |
-| 2 | {{exact_action}} | {{visible_success}} |
-| 3 | {{exact_action}} | {{visible_success}} |
+{{直接给一个从头到尾能照做的例子。用对话操作就给原话，有界面就写真实按钮。}}
 
-![{{quick_start_caption}}]({{quick_start_image}})
+![{{让读者看哪个位置、核对什么变化}}]({{实际图片路径}})
 
-## 安装或打开
+{{做完会看到什么。若结果不对，先检查哪一步。}}
 
-1. {{action}}
-2. {{action}}
+## {{日常最常问的问题}}
 
-成功标志：{{visible_success}}
+| 你想做什么 | 可以怎么说或怎么点 |
+| --- | --- |
+| {{常见需求}} | {{可直接复制的一句话或操作}} |
+| {{容易混淆的另一种需求}} | {{不同的做法与后果}} |
 
-## 先认识主界面
+## {{最容易卡在哪儿}}
 
-| 区域 | 用途 | 新手建议 |
-|-|-|-|
-| {{label}} | {{purpose}} | {{default_choice}} |
+{{用读者能看见的现象开头，教他怎么恢复、怎么确认成功。}}
 
-## {{core_task_1}}
-
-1. {{exact_action}}
-2. {{exact_action}}
-3. {{exact_action}}
-
-![{{task_caption}}]({{task_image}})
-
-成功标志：{{visible_success}}
-
-常见错误：{{symptom}}
-
-处理：{{recovery_action}}
-
-## 保存、导出与备份
-
-| 操作 | 包含什么 | 不包含什么 | 什么时候用 |
-|-|-|-|-|
-| {{label}} | {{included}} | {{excluded}} | {{scenario}} |
-
-## 常见问题
-
-### {{symptom}}
-
-先检查：{{check}}
-
-处理：{{recovery_action}}
-
-恢复标志：{{visible_success}}
-
-## 完成前检查
-
-- [ ] {{critical_state}}
-- [ ] {{critical_state}}
-- [ ] {{backup_or_recovery_ready}}
-
-最终验收：{{novice_acceptance_statement}}
+{{适用版本、设备或日期。只列影响使用的限制。}}

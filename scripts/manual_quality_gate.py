@@ -7,8 +7,10 @@ import argparse
 import json
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from xml.etree import ElementTree as ET
 
 
 MOJIBAKE = ("\ufffd", "\u00e6\u00b5\u2039\u00e8\u00af\u2022", "\u00e4\u00bd", "\u00ef\u00bc", "????")
@@ -20,6 +22,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("path", type=Path)
     parser.add_argument("--expected-version")
     parser.add_argument("--min-images", type=int, default=0)
+    parser.add_argument(
+        "--preserve-from", type=Path, metavar="ORIGINAL",
+        help="For a text-only edit, compare media and link targets to the same-format original.",
+    )
     parser.add_argument("--required-keyword", action="append", default=[])
     parser.add_argument("--require-cjk", action="store_true")
     parser.add_argument("--forbid-template-placeholders", action="store_true")
@@ -56,6 +62,58 @@ def exact_version_present(text: str, version: str) -> bool:
     return re.search(pattern, text) is not None
 
 
+def resource_inventory(text: str, xml: bool) -> tuple[list[tuple[str, ...]], Counter[str]]:
+    """Inspect full Feishu XML fragments or ordinary inline Markdown links."""
+    media: list[tuple[str, ...]] = []
+    links: Counter[str] = Counter()
+    if xml:
+        root = ET.fromstring(f"<manual>{text}</manual>")
+        for node in root.iter():
+            if node.tag in {"img", "source", "whiteboard"}:
+                key = next(
+                    (node.get(k) for k in ("src", "token", "path", "href") if node.get(k)),
+                    "",
+                )
+                if not key:
+                    raise ValueError("Missing resource identity")
+                media.append((node.tag, key, node.get("name", "")))
+            elif node.tag == "a" and node.get("href"):
+                links[node.attrib["href"]] += 1
+    else:
+        # Ignore sample syntax in code. Keep image order, including duplicate images.
+        clean = re.sub(r"(\x60+)[^\n]*?\1", "", visible_source(text))
+        inline = re.compile(
+            r"(!?)\[[^\]\n]*\]\((<[^>\n]+>|(?:[^\s()]|\([^()\n]*\))+)"
+            r"""(?:\s+(?:"[^"\n]*"|'[^'\n]*'|\([^()\n]*\)))?\)"""
+        )
+        # Avoid a false pass for reference syntax, embedded HTML or unparseable destinations.
+        leftover = inline.sub("", clean)
+        if re.search(r"!\[|\]\(|^\s*\[[^\]\n]+\]:|<(?:img|source|a)\b", leftover, re.M | re.I):
+            raise ValueError("Use exported XML or review this markup separately")
+        for item in inline.finditer(clean):
+            dest = item[2].strip("<>")
+            if item[1]:
+                media.append(("img", dest))
+            else:
+                links[dest] += 1
+    return media, links
+
+
+def preservation_failures(original: str, current: str, xml: bool) -> list[str]:
+    """Report what changed without logging private links, tokens or filenames."""
+    try:
+        old_media, old_links = resource_inventory(original, xml)
+        new_media, new_links = resource_inventory(current, xml)
+    except (ET.ParseError, ValueError):
+        return ["preserve.invalid_or_unidentified_resource"]
+    failures = []
+    if old_media != new_media:
+        failures.append("preserve.media_or_order_changed")
+    if old_links != new_links:
+        failures.append("preserve.link_targets_changed")
+    return failures
+
+
 def main() -> int:
     args = parse_args()
     failures: list[str] = []
@@ -76,11 +134,29 @@ def main() -> int:
         print(json.dumps({"ok": False, "failures": [f"encoding.utf8:{exc}"]}, ensure_ascii=False, indent=2))
         return 1
 
+    if args.preserve_from:
+        original = args.preserve_from
+        if original.resolve() == args.path.resolve():
+            failures.append("preserve.original_is_candidate")
+        elif (original.suffix.lower() != args.path.suffix.lower()
+              or original.suffix.lower() not in {".xml", ".md", ".markdown"}):
+            failures.append("preserve.expected_matching_xml_or_markdown_files")
+        else:
+            try:
+                before = original.read_text(encoding="utf-8-sig")
+            except (OSError, UnicodeError):
+                failures.append("preserve.unreadable_original")
+            else:
+                if not before.strip():
+                    failures.append("preserve.empty_original")
+                else:
+                    failures.extend(preservation_failures(before, source, args.path.suffix.lower() == ".xml"))
+
     text = visible_source(source)
     failures.extend(f"encoding.mojibake:{marker}" for marker in MOJIBAKE if marker in source)
     failures.extend(f"content.unfinished:{marker}" for marker in UNFINISHED if re.search(rf"\b{marker}\b", text))
 
-    if args.forbid_template_placeholders and re.search(r"\{\{[A-Za-z_][A-Za-z0-9_.-]*\}\}", text):
+    if args.forbid_template_placeholders and re.search(r"\{\{[^{}\n]+\}\}", text):
         failures.append("content.template_placeholder")
 
     if args.require_cjk and not re.search(r"[\u3400-\u9fff]", text):

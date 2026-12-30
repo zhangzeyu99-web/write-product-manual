@@ -1,11 +1,25 @@
 ---
 name: write-product-manual
-description: Create, update, and deliver beginner-friendly end-user product manuals from verified builds, source code, real product evidence, and delivery readback. Use when Codex is asked to 写说明书、使用说明、操作手册、用户指南、上手教程, or an onboarding guide for an app, website, desktop tool, game tool, or command-line product, especially when the result must use current-version evidence, plain language, concrete examples, Feishu/Lark publishing, or a repeatable SOP with quality gates. Do not use for a developer-only release runbook unless an end-user manual is also in scope.
+description: Write, simplify or update illustrated user manuals for apps, tools, Codex skills and team workflows. Use for 说明书、使用说明、操作手册、用户指南、上手教程 or requests to make an existing guide easier to follow. Verify examples, preserve working illustrations and links, and check Feishu delivery when requested. Excludes developer-only release runbooks.
 ---
 
 # Write Product Manual
 
 Produce a manual that a first-time user can execute without understanding the implementation. Treat source truth, current-version screenshots, local validation, remote readback, and delivery confirmation as separate acceptance gates.
+
+## Write for the person doing the task
+
+- Start with where to go and one useful action. Show an example they can copy, the result they should see and what to try if it fails. For a workflow, say who to ask, where the answer comes back and what still needs their decision.
+- Use the reader's language. Keep exact button names. Explain unfamiliar terms once, at first use. Turn internal status and audit language into actions and consequences.
+- For “简单点 / 人话一点”, cut repeated explanations first. Keep each useful picture next to its action, choices that matter, the difference between preview and saved changes, and the way back. Read the first screen cold. Can someone start without asking the author?
+
+## Select the requested scope
+
+- For a wording fix to an accepted manual, verify the changed fact and affected section. Reuse valid evidence from the same build and scope. Check linked steps and screenshots when they change.
+- For an outline or draft, use only the relevant writing and evidence guidance. Identify gaps and label the draft. Do not publish it or mark the run complete.
+- For a completed manual or a new release, use the gates below including current build evidence, necessary screenshots, manifest completion and the requested delivery readback. Validate the requested destination separately from sending a message.
+
+For a wording-only edit, use [the existing-manual path](#updating-an-existing-manual). No new release, recapture or message is implied.
 
 ## Load only the references needed
 
@@ -15,7 +29,7 @@ Produce a manual that a first-time user can execute without understanding the im
 - Read [continuous-improvement.md](references/continuous-improvement.md) when updating this skill or closing a manual run with reusable findings.
 - Read [case-studies.md](references/case-studies.md) when examples from the calculator or OBS overlay help resolve a design choice.
 
-## Non-negotiable gates
+## Non-negotiable gates for final delivery
 
 1. Verify the target version from the running product, package metadata, repository tag/commit, or release evidence. Never infer it from an old screenshot.
 2. Derive instructions from real behavior. Use code, tests, UI inspection, package output, and existing accepted docs as evidence; do not turn a feature list into a manual.
@@ -25,7 +39,7 @@ Produce a manual that a first-time user can execute without understanding the im
 6. Keep document publication and message delivery as separate acceptance points. Read back both when the user asks to receive the manual.
 7. Preserve unrelated worktree changes and keep temporary capture artifacts isolated.
 
-## Workflow
+## Full manual workflow
 
 ### 1. Establish the run contract
 
@@ -61,7 +75,7 @@ Cross-check version-sensitive claims across package metadata, UI, README, change
 
 ### 3. Design the manual and screenshot plan
 
-Use the structure in [manual-template.md](assets/manual-template.md). Default order:
+Pick the relevant parts of [manual-template.md](assets/manual-template.md). Omit empty or repetitive chapters. Possible sections:
 
 1. one-minute quick start;
 2. install or access;
@@ -73,7 +87,7 @@ Use the structure in [manual-template.md](assets/manual-template.md). Default or
 
 For each core task, plan one evidence image that answers “where do I click?” or “what does success look like?”. Prefer a few purposeful images over decorative coverage.
 
-For a non-visual product, delete image placeholders from the copied template and set `expected_images: 0`; use verified commands and outputs instead.
+For a non-visual product, use verified examples and set `expected_images: 0`. A useful process diagram is a separate illustration. Keep and verify it even though no UI screenshot is required.
 
 ### 4. Capture and inspect real screenshots
 
@@ -141,22 +155,15 @@ Do not report completion until all required acceptance points pass or a blocker 
 
 Preserve the final source, manifest, screenshot list, validation output, remote URL, and readback evidence in a private run/evidence location. Do not commit raw manifests, private URLs/tokens, screenshots with personal data, or delivery traces to the public skill repository. Remove or quarantine only the temporary files created by the run.
 
-Record reusable failures using [continuous-improvement.md](references/continuous-improvement.md). Open a repository issue when a failure should change the skill, template, or validator. Keep product-specific facts out of the generic workflow unless they recur across runs.
+Capture reusable findings where the project expects them. Open an external issue only when expressly requested. Keep product-specific evidence private.
 
 ## Updating an existing manual
 
-Diff the new release against the documented version. Update only affected tasks, facts, screenshots, examples, and troubleshooting entries. Re-run the full version, screenshot, local, remote, and delivery gates; unchanged chapters do not waive readback.
+1. Read the latest document. Note its location, revision, pictures in order, captions, attachments, links and any linked headings. Keep a private before-copy.
+2. For wording changes, edit in place. Retain working media. In Feishu, patch text **between** protected blocks using [feishu-delivery.md](references/feishu-delivery.md). Preserve incoming section links. Do not re-send an old message on an edit request.
+3. Check the new text locally. After writing, compare like-for-like snapshots with `manual_quality_gate.py after.xml --preserve-from before.xml` or the equivalent inline Markdown files. Inspect the layout and follow the example. Update existing local copies in scope.
+4. For version or behavior changes, compare with the documented version, verify affected paths on the new build and run the full delivery checks. When asked to keep an older picture, label the old state and explain the change beside it.
 
 ## Required handoff
 
-Report:
-
-- manual title and version;
-- local source and package paths;
-- remote document URL when applicable;
-- screenshot count and source build;
-- runtime UI and screenshot gate results, or the explicit non-visual-product exemption;
-- local gate results;
-- remote structure/visual readback results;
-- message delivery/readback result;
-- unresolved risks and the next improvement issue, if any.
+Lead with a link to the finished manual and the main change. Mention any material gap, decision or requested delivery still outstanding. Keep build IDs, paths, check results and detailed evidence in the private run record unless requested.

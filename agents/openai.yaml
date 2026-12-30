@@ -1,4 +1,4 @@
 interface:
-  display_name: "产品说明书 SOP"
-  short_description: "从真实产品证据生成新手说明书，并完成截图、发布与回读验收"
-  default_prompt: "使用 $write-product-manual 基于当前真实版本编写并交付一份新手可执行的产品说明书。"
+  display_name: "图文使用手册"
+  short_description: "用日常说法和实操例子写说明书，改旧稿时保留并核对原图、附件和链接"
+  default_prompt: "用 $write-product-manual 写一份新手能照着做的图文说明书，先举一个能直接试的例子。改已有手册时保留原图和附件。"
